@@ -22,16 +22,16 @@ export const routes: Routes = [
     component: TransactionFormComponent,
   },
   {
-    path: 'edit:id',
+    path: 'edit/:id',
     component: TransactionFormComponent,
   },
   {
     path: '',
-    redirectTo: '/transactions',
+    redirectTo: '/signup',
     pathMatch: 'full',
   },
   {
     path: '**',
-    redirectTo: '/transactions',
+    redirectTo: '/signup',
   },
 ];
