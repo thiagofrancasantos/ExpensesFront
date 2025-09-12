@@ -17,6 +17,7 @@ import { AuthService } from '../services/auth.service';
 })
 export class SignupComponent {
   signupForm: FormGroup;
+  errorMessage: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -35,7 +36,15 @@ export class SignupComponent {
     );
   }
 
+  hasError(controlName: string, errorName: string): boolean {
+    const control = this.signupForm.get(controlName);
+    return (control?.touched || control?.dirty) && control.hasError(errorName) || false;
+  }
+
   onSubmit(): void {
+
+    this.errorMessage = null;
+
     if (this.signupForm.valid) {
       const signUp = this.signupForm.value;
       this.authService.register(signUp).subscribe({
@@ -44,6 +53,7 @@ export class SignupComponent {
         },
         error: (error) => {
           console.log('Error - ', error);
+          this.errorMessage = error.error?.message || 'An error occurred during signup. Please, try again. '
         },
       });
     }
